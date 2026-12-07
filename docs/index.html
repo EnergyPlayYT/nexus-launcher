@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- NEXUS wurde mit KI erstellt. -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -88,6 +89,8 @@
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--faint); font-size: 13px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer a:hover { color: var(--text); }
+  .ai-note { font-size: 10px; opacity: .3; transition: opacity .3s; }
+  .ai-note:hover { opacity: .8; }
 
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
   .reveal.in { opacity: 1; transform: none; }
@@ -193,7 +196,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© NEXUS</span>
+    <span>© NEXUS <span class="ai-note" data-de="· mit KI erstellt" data-en="· made with AI">· mit KI erstellt</span></span>
     <a href="https://github.com/EnergyPlayYT/nexus-launcher/releases" data-de="Alle Versionen" data-en="All versions">Alle Versionen</a>
   </div>
 </footer>
