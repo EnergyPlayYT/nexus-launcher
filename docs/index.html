@@ -50,7 +50,7 @@
 
   .shot { position: relative; margin: 64px auto 0; width: min(1160px, 94vw); border-radius: 18px; padding: 8px; background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.03));
     box-shadow: 0 40px 120px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.06); }
-  .shot img { display: block; width: 100%; border-radius: 12px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 12px; }
   .shot::after { content: ""; position: absolute; inset: auto 10% -60px; height: 120px; background: radial-gradient(50% 50% at 50% 0, rgba(140,120,255,.35), transparent); filter: blur(30px); z-index: -1; }
 
   .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin: 70px auto 0; color: var(--faint); font-weight: 700; font-size: 15px; letter-spacing: .01em; }
@@ -76,6 +76,13 @@
   .checks li { display: flex; gap: 10px; }
   .checks li::before { content: "✓"; color: #3ddc84; font-weight: 800; }
 
+  .looks { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 22px; margin-top: 44px; }
+  .look { margin: 0; min-width: 0; }
+  .look.wide { grid-column: 1 / -1; }
+  .look .shot { margin: 0; width: 100%; }
+  .look h3 { font-size: 19px; letter-spacing: -.01em; margin-top: 18px; }
+  .look p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+
   .faq { margin-top: 36px; display: grid; gap: 10px; max-width: 820px; }
   details { border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.03); padding: 18px 22px; }
   summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
@@ -96,6 +103,7 @@
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } .split, .split.rev { grid-template-columns: 1fr; } nav .links { display: none; } .lang { margin-left: auto; } }
+  @media (max-width: 860px) { .looks { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } header.hero { padding-top: 64px; } .dl { padding: 18px 26px; font-size: 17px; } }
 </style>
 </head>
@@ -108,6 +116,7 @@
     <div class="links">
       <a href="#features" data-de="Funktionen" data-en="Features">Funktionen</a>
       <a href="#couch" data-de="TV-Modus" data-en="TV mode">TV-Modus</a>
+      <a href="#mehr" data-de="Einblicke" data-en="A closer look">Einblicke</a>
       <a href="#faq" data-de="Fragen" data-en="FAQ">Fragen</a>
     </div>
     <button class="lang" id="lang">English</button>
@@ -139,7 +148,7 @@
     <div class="card reveal"><div class="ic">⚡</div><h3 data-de="Blitzschnell" data-en="Lightning fast">Blitzschnell</h3><p data-de="Deine Bibliothek ist sofort da – NEXUS scannt unsichtbar im Hintergrund." data-en="Your library is there instantly – NEXUS scans invisibly in the background.">Deine Bibliothek ist sofort da – NEXUS scannt unsichtbar im Hintergrund.</p></div>
     <div class="card reveal"><div class="ic">🧩</div><h3 data-de="Launcher eingebaut" data-en="Launchers built in">Launcher eingebaut</h3><p data-de="Steam, Epic, Xbox & Co. öffnen sich direkt in NEXUS – kein Fenster-Chaos mehr." data-en="Steam, Epic, Xbox & co. open right inside NEXUS – no more window chaos.">Steam, Epic, Xbox & Co. öffnen sich direkt in NEXUS – kein Fenster-Chaos mehr.</p></div>
     <div class="card reveal"><div class="ic">📊</div><h3 data-de="Spielzeit-Statistik" data-en="Playtime stats">Spielzeit-Statistik</h3><p data-de="Wie lange du was spielst – über alle Launcher hinweg, Tag für Tag." data-en="How long you play what – across all launchers, day by day.">Wie lange du was spielst – über alle Launcher hinweg, Tag für Tag.</p></div>
-    <div class="card reveal"><div class="ic">🎁</div><h3 data-de="Gratis & Angebote" data-en="Free & deals">Gratis & Angebote</h3><p data-de="NEXUS meldet neue Gratis-Spiele bei Epic und Rabatte auf deiner Wunschliste." data-en="NEXUS tells you about new free games on Epic and discounts on your wishlist.">NEXUS meldet neue Gratis-Spiele bei Epic und Rabatte auf deiner Wunschliste.</p></div>
+    <div class="card reveal"><div class="ic">🎁</div><h3 data-de="Gratis & Angebote" data-en="Free & deals">Gratis & Angebote</h3><p data-de="NEXUS meldet neue Gratis-Spiele bei Epic, Steam und GOG und Rabatte auf deiner Wunschliste." data-en="NEXUS tells you about new free games on Epic, Steam and GOG and discounts on your wishlist.">NEXUS meldet neue Gratis-Spiele bei Epic, Steam und GOG und Rabatte auf deiner Wunschliste.</p></div>
     <div class="card reveal"><div class="ic">🧠</div><h3 data-de="Smarte Sammlungen" data-en="Smart collections">Smarte Sammlungen</h3><p data-de="Listen, die sich selbst füllen: nie gespielt, lange nicht gespielt, Speicherfresser." data-en="Lists that fill themselves: never played, not played in a while, space hogs.">Listen, die sich selbst füllen: nie gespielt, lange nicht gespielt, Speicherfresser.</p></div>
     <div class="card reveal"><div class="ic">💬</div><h3 data-de="Discord-Status" data-en="Discord status">Discord-Status</h3><p data-de="Freunde sehen, was du spielst – egal aus welchem Launcher." data-en="Friends see what you're playing – from any launcher.">Freunde sehen, was du spielst – egal aus welchem Launcher.</p></div>
   </div>
@@ -163,12 +172,24 @@
 
 <section class="wrap">
   <div class="split rev">
-    <div class="shot reveal"><img src="shots/deals.jpg" alt="NEXUS Gratis & Angebote" width="1440" height="900" loading="lazy"></div>
+    <div class="shot reveal"><img data-src-de="shots/deals.jpg" data-src-en="shots/deals-en.jpg" src="shots/deals.jpg" alt="NEXUS Gratis &amp; Angebote" width="1440" height="900" loading="lazy"></div>
     <div>
       <div class="kicker reveal" data-de="Nie wieder verpassen" data-en="Never miss out">Nie wieder verpassen</div>
       <h2 class="reveal" data-de="Gratis-Spiele kommen zu dir." data-en="Free games come to you.">Gratis-Spiele kommen zu dir.</h2>
-      <p class="lead reveal" data-de="NEXUS läuft leise im Infobereich und meldet sich, sobald es bei Epic etwas gratis gibt oder ein Spiel deiner Wunschliste im Angebot ist." data-en="NEXUS runs quietly in the system tray and lets you know as soon as Epic gives something away or a wishlist game goes on sale.">NEXUS läuft leise im Infobereich und meldet sich, sobald es bei Epic etwas gratis gibt oder ein Spiel deiner Wunschliste im Angebot ist.</p>
+      <p class="lead reveal" data-de="NEXUS läuft leise im Infobereich und meldet sich, sobald es bei Epic, Steam oder GOG etwas gratis gibt oder ein Spiel deiner Wunschliste im Angebot ist." data-en="NEXUS runs quietly in the system tray and lets you know as soon as Epic, Steam or GOG gives something away or a wishlist game goes on sale.">NEXUS läuft leise im Infobereich und meldet sich, sobald es bei Epic, Steam oder GOG etwas gratis gibt oder ein Spiel deiner Wunschliste im Angebot ist.</p>
     </div>
+  </div>
+</section>
+
+<section id="mehr" class="wrap">
+  <div class="kicker reveal" data-de="Einblicke" data-en="A closer look">Einblicke</div>
+  <h2 class="reveal" data-de="Mehr als nur eine Bibliothek." data-en="More than just a library.">Mehr als nur eine Bibliothek.</h2>
+  <div class="looks">
+    <figure class="look reveal wide"><div class="shot"><img data-src-de="shots/home.jpg" data-src-en="shots/home-en.jpg" src="shots/home.jpg" alt="NEXUS Startseite" width="1440" height="900" loading="lazy"></div><figcaption><h3 data-de="🏠 Startseite" data-en="🏠 Home">🏠 Startseite</h3><p data-de="Weiterspielen, Updates und deine Woche auf einen Blick." data-en="Continue playing, updates and your week at a glance.">Weiterspielen, Updates und deine Woche auf einen Blick.</p></figcaption></figure>
+    <figure class="look reveal"><div class="shot"><img data-src-de="shots/clips.jpg" data-src-en="shots/clips-en.jpg" src="shots/clips.jpg" alt="NEXUS Clips aufnehmen und schneiden" width="1440" height="900" loading="lazy"></div><figcaption><h3 data-de="✂️ Clips aufnehmen und schneiden" data-en="✂️ Record and edit clips">✂️ Clips aufnehmen und schneiden</h3><p data-de="Kürzen, ins Hochformat bringen und passend für Discord verkleinern." data-en="Trim, switch to portrait and shrink to fit Discord.">Kürzen, ins Hochformat bringen und passend für Discord verkleinern.</p></figcaption></figure>
+    <figure class="look reveal"><div class="shot"><img data-src-de="shots/mods.jpg" data-src-en="shots/mods-en.jpg" src="shots/mods.jpg" alt="NEXUS Mods mit einem Klick" width="1440" height="900" loading="lazy"></div><figcaption><h3 data-de="🧩 Mods mit einem Klick" data-en="🧩 Mods in one click">🧩 Mods mit einem Klick</h3><p data-de="Für Einzelspieler-Spiele. Die Originaldateien sichert NEXUS vorher." data-en="For single-player games. NEXUS backs up the original files first.">Für Einzelspieler-Spiele. Die Originaldateien sichert NEXUS vorher.</p></figcaption></figure>
+    <figure class="look reveal"><div class="shot"><img data-src-de="shots/servers.jpg" data-src-en="shots/servers-en.jpg" src="shots/servers.jpg" alt="NEXUS Server-Status" width="1440" height="900" loading="lazy"></div><figcaption><h3 data-de="🚦 Server-Status" data-en="🚦 Server status">🚦 Server-Status</h3><p data-de="Sieh sofort, ob Steam, Fortnite oder Discord gerade Probleme haben." data-en="See right away whether Steam, Fortnite or Discord are having problems.">Sieh sofort, ob Steam, Fortnite oder Discord gerade Probleme haben.</p></figcaption></figure>
+    <figure class="look reveal"><div class="shot"><img data-src-de="shots/tweaks.jpg" data-src-en="shots/tweaks-en.jpg" src="shots/tweaks.jpg" alt="NEXUS Tweaks" width="1440" height="900" loading="lazy"></div><figcaption><h3 data-de="⚡ Tweaks" data-en="⚡ Tweaks">⚡ Tweaks</h3><p data-de="Windows fürs Spielen einstellen und jederzeit wieder zurücksetzen." data-en="Tune Windows for gaming and undo it any time.">Windows fürs Spielen einstellen und jederzeit wieder zurücksetzen.</p></figcaption></figure>
   </div>
 </section>
 
